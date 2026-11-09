@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AI弹幕助手</string>
+    <string name="acc_label">AI弹幕助手·读取弹幕</string>
+    <string name="acc_desc">读取本机抖音直播间界面上的弹幕文字，交给 AI 生成口头回复。仅在本机处理，不上传屏幕内容。</string>
+</resources>

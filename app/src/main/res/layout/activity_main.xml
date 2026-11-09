@@ -1,0 +1,565 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <!-- 顶部状态条 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#1F2430"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingLeft="14dp"
+        android:paddingTop="12dp"
+        android:paddingRight="14dp"
+        android:paddingBottom="12dp">
+
+        <TextView
+            android:id="@+id/tvStatus"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="● 待启动"
+            android:textColor="#FF6B6B"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvTts"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="TTS 初始化中…"
+            android:textColor="#A9B0BE"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <!-- ① AI 大脑 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/card_bg"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="① AI 大脑（OpenAI 兼容接口）"
+                    android:textColor="#1F2430"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="默认填火山方舟，也可填任何 OpenAI 兼容地址"
+                    android:textColor="#8A919F"
+                    android:textSize="11sp" />
+
+                <EditText
+                    android:id="@+id/etBase"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:hint="API 地址，如 https://ark.cn-beijing.volces.com/api/v3"
+                    android:inputType="textUri"
+                    android:textSize="13sp" />
+
+                <EditText
+                    android:id="@+id/etKey"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="API Key"
+                    android:inputType="textPassword"
+                    android:textSize="13sp" />
+
+                <EditText
+                    android:id="@+id/etModel"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="模型ID 或 接入点ID(ep-xxx)"
+                    android:inputType="text"
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="主播人设（决定 AI 说话的味道）"
+                    android:textColor="#4A5160"
+                    android:textSize="12sp" />
+
+                <EditText
+                    android:id="@+id/etPersona"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="top"
+                    android:inputType="textMultiLine"
+                    android:minLines="4"
+                    android:textSize="13sp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="单条回复最多字数"
+                        android:textColor="#4A5160"
+                        android:textSize="12sp" />
+
+                    <EditText
+                        android:id="@+id/etMaxChars"
+                        android:layout_width="70dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="8dp"
+                        android:inputType="number"
+                        android:textSize="13sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- ② 语音播报 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/card_bg"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="② 语音播报"
+                    android:textColor="#1F2430"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvRate"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="语速 1.0x"
+                    android:textColor="#4A5160"
+                    android:textSize="12sp" />
+
+                <SeekBar
+                    android:id="@+id/sbRate"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:max="30" />
+
+                <CheckBox
+                    android:id="@+id/cbNick"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="播报时带上粉丝昵称（如「小明说……」）"
+                    android:textSize="13sp" />
+
+                <CheckBox
+                    android:id="@+id/cbMaxVol"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="启动时把媒体音量拉满（方便直播间麦克风拾取）"
+                    android:textSize="13sp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="两条语音最小间隔"
+                        android:textColor="#4A5160"
+                        android:textSize="12sp" />
+
+                    <EditText
+                        android:id="@+id/etGap"
+                        android:layout_width="60dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="8dp"
+                        android:inputType="number"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="秒"
+                        android:textColor="#4A5160"
+                        android:textSize="12sp" />
+
+                    <Button
+                        android:id="@+id/btnTestTts"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="8dp"
+                        android:layout_weight="1"
+                        android:text="试听"
+                        android:textSize="13sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- ③ 模拟弹幕 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/card_bg"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="③ 弹幕来源（v1：模拟）"
+                    android:textColor="#1F2430"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="先用模拟弹幕把「弹幕 → AI → 语音」闭环跑通，再换真实源"
+                    android:textColor="#8A919F"
+                    android:textSize="11sp" />
+
+                <EditText
+                    android:id="@+id/etDanmu"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:hint="手打一条弹幕，留空则随机"
+                    android:inputType="text"
+                    android:textSize="13sp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/btnSend"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="送入一条"
+                        android:textSize="13sp" />
+
+                    <Button
+                        android:id="@+id/btnAuto"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="8dp"
+                        android:layout_weight="1"
+                        android:text="自动模拟：关"
+                        android:textSize="13sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="自动模拟间隔"
+                        android:textColor="#4A5160"
+                        android:textSize="12sp" />
+
+                    <EditText
+                        android:id="@+id/etSimGap"
+                        android:layout_width="60dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="8dp"
+                        android:inputType="number"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="秒"
+                        android:textColor="#4A5160"
+                        android:textSize="12sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- ④ 真实弹幕 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/card_bg"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="④ 真实抖音弹幕（实验性·无障碍读屏）"
+                    android:textColor="#1F2430"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvAccHint"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="未开启"
+                    android:textColor="#8A919F"
+                    android:textSize="12sp" />
+
+                <Button
+                    android:id="@+id/btnAccSetting"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="去系统设置开启「AI弹幕助手·读取弹幕」"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+            <!-- ⑤ 本地知识库 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/card_bg"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="⑤ 本地知识库（关键词直答）"
+                    android:textColor="#1F2430"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="命中关键词就直接念库里的原文，不经模型、不花钱、断网也能用。价格链接这类硬信息必须放这里。"
+                    android:textColor="#8A919F"
+                    android:textSize="11sp" />
+
+                <TextView
+                    android:id="@+id/tvKbState"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="未导入：所有弹幕都交给 AI"
+                    android:textColor="#8A919F"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="没命中本地库时怎么办（两种情况都会记进异常清单）"
+                    android:textColor="#4A5160"
+                    android:textSize="12sp" />
+
+                <RadioGroup
+                    android:id="@+id/rgMiss"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <RadioButton
+                        android:id="@+id/rbMissAi"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="交给 AI 回答（AI 每句答复都记进清单，可导出来挑）"
+                        android:textSize="13sp" />
+
+                    <RadioButton
+                        android:id="@+id/rbMissSilent"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="不回复，只记异常（最稳，不会说错话，但会冷场）"
+                        android:textSize="13sp" />
+
+                    <RadioButton
+                        android:id="@+id/rbMissPhrase"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="念一句备用话术，并记异常"
+                        android:textSize="13sp" />
+                </RadioGroup>
+
+                <Button
+                    android:id="@+id/btnImportKb"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="导入 knowledge.txt"
+                    android:textSize="13sp" />
+
+                <Button
+                    android:id="@+id/btnExportMiss"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="导出未命中清单"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="#F4F6FA"
+                android:orientation="vertical"
+                android:padding="12dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="⑥ 悬浮桌宠（主播自己看，观众看不到）"
+                    android:textColor="#1A1F2B"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvPetState"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="未开启：开启后直播间上方会浮一张小脸，表情告诉你它在干什么"
+                    android:textColor="#8A919F"
+                    android:textSize="12sp" />
+
+                <Button
+                    android:id="@+id/btnPet"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="显示桌宠"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:layout_marginBottom="6dp"
+                android:text="操作台"
+                android:textColor="#4A5160"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- 底部操作 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#FFFFFF"
+        android:orientation="horizontal"
+        android:padding="8dp">
+
+        <Button
+            android:id="@+id/btnSave"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="保存"
+            android:textSize="13sp" />
+
+        <Button
+            android:id="@+id/btnStart"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="6dp"
+            android:layout_weight="1.3"
+            android:text="开始播报"
+            android:textSize="13sp" />
+
+        <Button
+            android:id="@+id/btnStop"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="6dp"
+            android:layout_weight="1"
+            android:text="停止"
+            android:textSize="13sp" />
+    </LinearLayout>
+
+    <!-- 日志 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="150dp"
+        android:background="#1F2430"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingLeft="12dp"
+            android:paddingRight="4dp">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="运行日志"
+                android:textColor="#8FA3C8"
+                android:textSize="11sp" />
+
+            <Button
+                android:id="@+id/btnClear"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minWidth="0dp"
+                android:minHeight="0dp"
+                android:padding="8dp"
+                android:text="清空"
+                android:textColor="#8FA3C8"
+                android:textSize="11sp"
+                android:background="@null" />
+        </LinearLayout>
+
+        <ScrollView
+            android:id="@+id/svLog"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <TextView
+                android:id="@+id/tvLog"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="10dp"
+                android:text=""
+                android:textColor="#D7DEEA"
+                android:textIsSelectable="true"
+                android:textSize="11sp" />
+        </ScrollView>
+    </LinearLayout>
+
+</LinearLayout>
