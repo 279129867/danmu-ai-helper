@@ -1,0 +1,19 @@
+# 构建产物（根目录的成品 APK 保留，其余中间文件不进仓库）
+build/
+*.idsig
+*.ap_
+*.dex
+
+# 本地环境路径，不进仓库
+local.properties
+
+# 签名与临时素材
+tools/debug.keystore
+tools/pet_src.png
+tools/pet_check.png
+
+# IDE
+.idea/
+*.iml
+.gradle/
+captures/
